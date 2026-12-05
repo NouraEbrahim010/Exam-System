@@ -49,8 +49,8 @@ else if (currentpg.includes("questions.html")) {
         ques.innerHTML = `
      <h2>${data[0].id}. ${data[0].question}</h2>
      ${data[0].options.map(ele => `
-        <input type="radio" id="${ele}" value="${ele}" name="ans">
-        <label for="${ele}">${ele}</label>
+        <input type="radio" id="${data[i].id}${ele}" value="${ele}" name="ans">
+        <label for="${data[i].id}${ele}">${ele}</label>
      `).join("")}
     `
         document.body.appendChild(ques);
@@ -136,7 +136,7 @@ else if (currentpg.includes("questions.html")) {
         ques.innerHTML = `
         <h2>${data[i].id}. ${data[i].question}</h2>
         ${data[i].options.map(ele => `
-        < <input type="radio" id="${data[i].id}${ele}" value="${ele}"  name="ans">
+        <input type="radio" id="${data[i].id}${ele}" value="${ele}"  name="ans">
         <label for="${data[i].id}${ele}">${ele}</label>
         `).join("")}
     `
