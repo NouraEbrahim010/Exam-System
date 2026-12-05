@@ -31,36 +31,19 @@ else if (currentpg.includes("questions.html")) {
     next.textContent = "Next";
     let stdAns = [];
     let grade;
+    let i = 0;
+    let data;
     document.body.appendChild(timer);
 
 
-
+    //get data
     async function getData() {
         let response = await fetch("data.json")
         let mydata = await response.json()
         return mydata;
     }
 
-    
-    //display first que
-    var data;
-    async function displayFirstQues() {
-        data = await getData()
-        ques.innerHTML = `
-     <h2>${data[0].id}. ${data[0].question}</h2>
-     ${data[0].options.map(ele => `
-        <input type="radio" id="${ele}" value="${ele}" name="ans">
-        <label for="${ele}">${ele}</label>
-     `).join("")}
-    `
-        document.body.appendChild(ques);
-        document.body.appendChild(prev);
-        document.body.appendChild(next);
-        document.body.appendChild(submit);
-    }
-    displayFirstQues();
-
-
+        // timer
     let tLeft = 2 * 60;
     let examTimer = setInterval(() => {
         let min = Math.floor(tLeft / 60)
@@ -72,29 +55,50 @@ else if (currentpg.includes("questions.html")) {
             timer.textContent = "Time's up"
             let selectedAns = document.querySelector('input[name="ans"]:checked');
             if (selectedAns) {
-                stdAns[i] = [i+1, selectedAns.value];
+                stdAns[i] = [i + 1, selectedAns.value];
             }
             calcGrade();
-            submit.disabled=true
-            next.disabled=true
-            prev.disabled=true
-            document.querySelectorAll('input[name="ans"]').forEach(ele=>{
-                ele.disabled=true;
+            submit.disabled = true
+            next.disabled = true
+            prev.disabled = true
+            document.querySelectorAll('input[name="ans"]').forEach(ele => {
+                ele.disabled = true;
             })
         }
     }, 1000)
 
+    //display first que
+    
+    async function displayFirstQues() {
+        data = await getData()
+        ques.innerHTML = `
+        <h2>${data[0].id}. ${data[0].question}</h2>
+        ${data[0].options.map(ele => `
+        <input type="radio" id="${data[0].id}${ele}" value="${ele}" name="ans">
+        <label for="${data[0].id}${ele}">${ele}</label>
+     `).join("")}
+    `
+        document.body.appendChild(ques);
+        document.body.appendChild(prev);
+        document.body.appendChild(next);
+        document.body.appendChild(submit);
+
+        
+    }
+    displayFirstQues();
+
+
+
 
     //next button implementaion
 
-    var i = 0
     next.addEventListener("click", () => {
         let selectedAns = document.querySelector('input[name="ans"]:checked')
         if (!selectedAns) {
             alert("this question is required ");
             return;
         }
-        stdAns[i] = [i+1,selectedAns.value];
+        stdAns[i] = [i + 1, selectedAns.value];
         i++;
         if (i >= data.length) {
             return;
@@ -125,7 +129,7 @@ else if (currentpg.includes("questions.html")) {
     prev.addEventListener("click", () => {
         let selectedAns = document.querySelector('input[name="ans"]:checked')
         if (selectedAns) {
-            stdAns[i] = [i+1,selectedAns.value];
+            stdAns[i] = [i + 1, selectedAns.value];
         }
         i--;
         if (i === 0) {
@@ -157,20 +161,22 @@ else if (currentpg.includes("questions.html")) {
             alert("This question is required");
             return;
         }
-        stdAns[i] = [i+1,selectedAns.value];
+        stdAns[i] = [i + 1, selectedAns.value];
 
         calcGrade()
         clearInterval(examTimer);
-        submit.disabled=true
-        next.disabled=true
-        prev.disabled=true
-        selectedAns.disabled=true;
-        
+        submit.disabled = true
+        next.disabled = true
+        prev.disabled = true
+        document.querySelectorAll('input[name="ans"]').forEach(ele => {
+            ele.disabled = true;
+        });
+
     })
     //calculate grade
     function calcGrade() {
         grade = 0;
-        for (let j = 0; j < stdAns.length; j++) {
+        for (let j = 0; j < data.length; j++) {
             if (stdAns[j] && stdAns[j][1] == data[j].correctAnswer) {
                 grade += 100 / data.length
             }
@@ -183,12 +189,12 @@ else if (currentpg.includes("questions.html")) {
         document.body.appendChild(gradeText)
 
         stdAns.forEach(element => {
-        console.log(element)
-    });
+            console.log(element)
+        });
     }
 
-     
-    
+
+
 }
 
 
