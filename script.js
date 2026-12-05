@@ -61,10 +61,6 @@ else if (currentpg.includes("questions.html")) {
             document.querySelectorAll('input[name="ans"]').forEach(ele=>{
                 ele.disabled=true;
             })
-            stdAns.forEach(element => {
-            console.log(element)
-        });
-            
         }
     }, 1000)
 
@@ -162,9 +158,6 @@ else if (currentpg.includes("questions.html")) {
         prev.disabled=true
         selectedAns.disabled=true;
         
-        stdAns.forEach(element => {
-        console.log(element)
-    });
     })
     function calcGrade() {
         grade = 0;
@@ -179,7 +172,12 @@ else if (currentpg.includes("questions.html")) {
         } else gradeText.textContent = `✖️ You Fail!
          Score= ${grade.toFixed(2)}%`
         document.body.appendChild(gradeText)
+
+        stdAns.forEach(element => {
+        console.log(element)
+    });
     }
+
      
     
 }
