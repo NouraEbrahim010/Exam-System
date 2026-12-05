@@ -41,6 +41,26 @@ else if (currentpg.includes("questions.html")) {
         return mydata;
     }
 
+    
+    //display first que
+    var data;
+    async function displayFirstQues() {
+        data = await getData()
+        ques.innerHTML = `
+     <h2>${data[0].id}. ${data[0].question}</h2>
+     ${data[0].options.map(ele => `
+        <input type="radio" id="${ele}" value="${ele}" name="ans">
+        <label for="${ele}">${ele}</label>
+     `).join("")}
+    `
+        document.body.appendChild(ques);
+        document.body.appendChild(prev);
+        document.body.appendChild(next);
+        document.body.appendChild(submit);
+    }
+    displayFirstQues();
+
+
     let tLeft = 2 * 60;
     let examTimer = setInterval(() => {
         let min = Math.floor(tLeft / 60)
@@ -64,22 +84,8 @@ else if (currentpg.includes("questions.html")) {
         }
     }, 1000)
 
-    var data;
-    async function displayFirstQues() {
-        data = await getData()
-        ques.innerHTML = `
-     <h2>${data[0].id}. ${data[0].question}</h2>
-     ${data[0].options.map(ele => `
-        <input type="radio" id="${ele}" value="${ele}" name="ans">
-        <label for="${ele}">${ele}</label>
-     `).join("")}
-    `
-        document.body.appendChild(ques);
-        document.body.appendChild(prev);
-        document.body.appendChild(next);
-        document.body.appendChild(submit);
-    }
-    displayFirstQues();
+
+    //next button implementaion
 
     var i = 0
     next.addEventListener("click", () => {
@@ -115,6 +121,7 @@ else if (currentpg.includes("questions.html")) {
 
     })
 
+    //prev button implementaion
     prev.addEventListener("click", () => {
         let selectedAns = document.querySelector('input[name="ans"]:checked')
         if (selectedAns) {
@@ -142,6 +149,7 @@ else if (currentpg.includes("questions.html")) {
 
     })
 
+    //submit button implementaion
     submit.addEventListener("click", () => {
         let selectedAns = document.querySelector('input[name="ans"]:checked');
 
@@ -159,6 +167,7 @@ else if (currentpg.includes("questions.html")) {
         selectedAns.disabled=true;
         
     })
+    //calculate grade
     function calcGrade() {
         grade = 0;
         for (let j = 0; j < stdAns.length; j++) {
