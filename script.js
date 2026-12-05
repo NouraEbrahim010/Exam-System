@@ -33,6 +33,14 @@ else if (currentpg.includes("questions.html")) {
     let grade;
     document.body.appendChild(timer);
 
+
+
+    async function getData() {
+        let response = await fetch("data.json")
+        let mydata = await response.json()
+        return mydata;
+    }
+
     let tLeft = 2 * 60;
     let examTimer = setInterval(() => {
         let min = Math.floor(tLeft / 60)
@@ -42,6 +50,10 @@ else if (currentpg.includes("questions.html")) {
         if (tLeft < 0) {
             clearInterval(examTimer)
             timer.textContent = "Time's up"
+            let selectedAns = document.querySelector('input[name="ans"]:checked');
+            if (selectedAns) {
+                stdAns[i] = [i+1, selectedAns.value];
+            }
             calcGrade();
             submit.disabled=true
             next.disabled=true
@@ -49,15 +61,12 @@ else if (currentpg.includes("questions.html")) {
             document.querySelectorAll('input[name="ans"]').forEach(ele=>{
                 ele.disabled=true;
             })
+            stdAns.forEach(element => {
+            console.log(element)
+        });
             
         }
     }, 1000)
-
-    async function getData() {
-        let response = await fetch("data.json")
-        let mydata = await response.json()
-        return mydata;
-    }
 
     var data;
     async function displayFirstQues() {
