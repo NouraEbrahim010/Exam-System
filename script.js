@@ -136,8 +136,8 @@ else if (currentpg.includes("questions.html")) {
         ques.innerHTML = `
         <h2>${data[i].id}. ${data[i].question}</h2>
         ${data[i].options.map(ele => `
-        <input type="radio" id="${ele}" value="${ele}"  name="ans">
-        <label for="${ele}">${ele}</label>
+        < <input type="radio" id="${data[i].id}${ele}" value="${ele}"  name="ans">
+        <label for="${data[i].id}${ele}">${ele}</label>
         `).join("")}
     `
         if (stdAns[i]) {
